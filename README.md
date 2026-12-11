@@ -4,7 +4,7 @@
 
 `baton-kubernetes` is a connector for Kubernetes built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It syncs identity and access data from a cluster's RBAC objects.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
 
 # Getting Started
 
@@ -20,13 +20,12 @@ baton resources
 
 ```
 docker run --rm -v $(pwd):/out -v ~/.kube/config:/kubeconfig:ro -e BATON_KUBECONFIG=/kubeconfig public.ecr.aws/conductorone/baton-kubernetes:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-kubernetes/cmd/baton-kubernetes@main
 
 baton-kubernetes
