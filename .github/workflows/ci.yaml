@@ -109,7 +109,7 @@ jobs:
         run: go build -o baton-kubernetes ./cmd/baton-kubernetes
 
       - name: Get baton
-        uses: ConductorOne/github-workflows/actions/get-baton@v2
+        uses: ConductorOne/github-workflows/actions/get-baton@v4
 
       - name: Test connector sync
         run: |
